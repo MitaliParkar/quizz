@@ -1,0 +1,53 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\2421014\\source\\repos\\Quiz\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\technologies.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\technologies.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\admin-update.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\admin-update.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 210,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "technologies.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\technologies.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\technologies.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\technologies.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\technologies.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-01T09:13:49.952Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "admin-update.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-update.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-update.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-update.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\admin-update.html",
+              "ViewState": "AgIAAHwBAAAAAAAAAAAAAOgAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-01T08:53:10.526Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

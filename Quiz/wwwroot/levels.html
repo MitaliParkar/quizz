@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Level</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .container-box {
+            max-width: 600px;
+            margin: 120px auto;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .level-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .level-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            }
+
+        .beginner {
+            background: #198754;
+            color: white;
+        }
+
+        .intermediate {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .advanced {
+            background: #dc3545;
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-box">
+        <h2 class="mb-4">Choose Difficulty Level</h2>
+
+        <button class="level-btn beginner"
+                onclick="selectLevel('Beginner')">
+            Beginner
+        </button>
+
+        <button class="level-btn intermediate"
+                onclick="selectLevel('Intermediate')">
+            Intermediate
+        </button>
+
+        <button class="level-btn advanced"
+                onclick="selectLevel('Advanced')">
+            Advanced
+        </button>
+
+        <a href="technologies.html" class="back-link">
+            ← Back to Technologies
+        </a>
+    </div>
+
+    <script>
+function selectLevel(level) {
+    localStorage.setItem("level", level);
+    window.location.href = "play.html";
+}
+    </script>
+
+</body>
+</html>

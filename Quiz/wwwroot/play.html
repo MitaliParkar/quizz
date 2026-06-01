@@ -1,0 +1,317 @@
+﻿
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz</title>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef2ff, #f8f9fa);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+
+        .quiz-card {
+            max-width: 700px;
+            margin: 80px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            border: 1px solid #ddd;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+            .option-btn:hover {
+                background: #eef3ff;
+            }
+
+            .option-btn.selected {
+                background: #0d6efd;
+                color: white;
+                border-color: #0d6efd;
+            }
+
+        #timerBar {
+            font-size: 18px;
+        }
+
+        .progress {
+            margin: 10px 20px;
+            height: 10px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+ 
+<div id="timerBar" class="text-end me-4 mt-3 fw-bold text-primary">
+    
+</div>
+
+<div class="progress">
+        <div id="timerProgress" class="progress-bar"></div>
+    </div>
+
+    <div class="quiz-card text-center" id="quizBox">
+        Loading quiz...
+    </div>
+
+    <script>
+        let questions = [];
+        let index = 0;
+        let answers = {};
+
+        const techId = localStorage.getItem("techId");
+        const level = localStorage.getItem("level");
+        const quizBox = document.getElementById("quizBox");
+
+        let startTime = Date.now();
+        let timerInterval;
+
+        const totalTime = 60; 
+
+        async function loadQuiz() {
+            startTime = Date.now();
+            clearInterval(timerInterval);
+            startTimer();
+
+            const res = await fetch(`/api/play/questions?technologyId=${techId}&level=${level}`, {
+                credentials: "include"
+            });
+
+            questions = await res.json();
+            renderQuestion();
+        }
+
+        function startTimer() {
+            const timerBar = document.getElementById("timerBar");
+            const progressBar = document.getElementById("timerProgress");
+
+            timerInterval = setInterval(() => {
+                const now = Date.now();
+                const elapsed = Math.floor((now - startTime) / 1000);
+
+                const mins = Math.floor(elapsed / 60);
+                const secs = elapsed % 60;
+
+                timerBar.textContent =
+                    `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                let percent = (elapsed / totalTime) * 100;
+                if (percent > 100) percent = 100;
+
+                progressBar.style.width = percent + "%";
+
+                if (percent < 40) {
+                    progressBar.className = "progress-bar bg-success";
+                } else if (percent < 75) {
+                    progressBar.className = "progress-bar bg-warning";
+                } else {
+                    progressBar.className = "progress-bar bg-danger";
+                }
+
+                if (elapsed >= totalTime) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                }
+
+            }, 1000);
+        }
+
+        function renderQuestion() {
+            const q = questions[index];
+            quizBox.innerHTML = "";
+
+            const progress = document.createElement("div");
+            progress.className = "text-end text-muted mb-3";
+            progress.textContent = `Question ${index + 1} of ${questions.length}`;
+
+            const title = document.createElement("h4");
+            title.className = "mb-4";
+            title.textContent = q.questionText;
+
+            quizBox.appendChild(progress);
+            quizBox.appendChild(title);
+
+            q.options.forEach(o => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = o.optionText;
+
+                if (answers[q.id] === o.id)
+                    btn.classList.add("selected");
+
+                btn.onclick = () => {
+                    answers[q.id] = o.id;
+                    renderQuestion();
+                };
+
+                quizBox.appendChild(btn);
+            });
+
+            const nav = document.createElement("div");
+            nav.className = "d-flex justify-content-between mt-4";
+
+            const prevBtn = document.createElement("button");
+            prevBtn.className = "btn btn-secondary";
+            prevBtn.textContent = "Previous";
+            prevBtn.disabled = index === 0;
+            prevBtn.onclick = () => {
+                index--;
+                renderQuestion();
+            };
+
+            const nextBtn = document.createElement("button");
+            nextBtn.className = "btn btn-primary";
+            nextBtn.textContent =
+                index === questions.length - 1 ? "Finish" : "Next";
+            nextBtn.disabled = !answers[q.id];
+
+            nextBtn.onclick = () => {
+                if (index < questions.length - 1) {
+                    index++;
+                    renderQuestion();
+                } else {
+                    submitQuiz();
+                }
+            };
+
+            nav.appendChild(prevBtn);
+            nav.appendChild(nextBtn);
+            quizBox.appendChild(nav);
+        }
+
+        async function submitQuiz() {
+            clearInterval(timerInterval);
+
+            let score = 0;
+
+            for (const q of questions) {
+                const res = await fetch("/api/play/submit", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        questionId: q.id,
+                        optionId: answers[q.id]
+                    })
+                });
+
+                const r = await res.json();
+                if (r.correct) score++;
+            }
+
+            const endTime = Date.now();
+            const timeTaken = Math.floor((endTime - startTime) / 1000);
+            let percent = Math.round((score / questions.length) * 100);
+
+            await fetch("/api/play/save-attempt", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({
+                    technologyId: techId,
+                    score: score,
+                    total: questions.length
+                })
+            });
+
+            quizBox.innerHTML = `
+            <div class="text-center">
+                <h2 class="mb-4">🎉 Quiz Completed</h2>
+
+                <div class="p-3 mb-3 rounded shadow-sm" style="background:#f8f9fa;">
+                    <h4>✅ Score</h4>
+                    <h2 style="color:${percent >= 50 ? 'green' : 'red'}">
+                        ${score}/${questions.length}
+                    </h2>
+                    <p>Performance: ${percent}%</p>
+                </div>
+
+                <div class="d-flex justify-content-around mb-4">
+                    <div><h6>📊 Total</h6><strong>${questions.length}</strong></div>
+                    <div><h6>⏱ Time</h6><strong>${timeTaken}s</strong></div>
+                </div>
+
+                <div style="max-width:300px; margin:auto;">
+                    <canvas id="resultChart"></canvas>
+                </div>
+
+                <button class="btn btn-success mt-3 me-2" onclick="restartQuiz()">🔄 Restart</button>
+                <button class="btn btn-outline-secondary mt-3" onclick="goBack()">⬅ Back</button>
+            </div>
+        `;
+
+            const ctx = document.getElementById("resultChart");
+
+            new Chart(ctx, {
+                type: "doughnut",
+                data: {
+                    labels: ["Correct ✅", "Incorrect ❌"],
+                    datasets: [{
+                        data: [score, questions.length - score],
+                        backgroundColor: ["#28a745", "#dc3545"]
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { position: "bottom" }
+                    }
+                }
+            });
+        }
+
+        function restartQuiz() {
+            index = 0;
+            answers = {};
+            loadQuiz();
+        }
+
+        function goBack() {
+            window.location.href = "technologies.html";
+        }
+
+        loadQuiz();
+    </script>
+
+</body>
+</html>
+
+

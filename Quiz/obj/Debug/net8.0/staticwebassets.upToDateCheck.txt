@@ -1,0 +1,13 @@
+wwwroot\admin-create.html
+wwwroot\admin-dashboard.html
+wwwroot\admin-delete.html
+wwwroot\admin-login.html
+wwwroot\admin-update.html
+wwwroot\admin-user.html
+wwwroot\forgot-password.html
+wwwroot\index.html
+wwwroot\levels.html
+wwwroot\play.html
+wwwroot\register.html
+wwwroot\shared\sidebar.html
+wwwroot\technologies.html
