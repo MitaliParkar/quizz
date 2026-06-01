@@ -144,3 +144,4 @@ C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.pdb
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.genruntimeconfig.cache
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\ref\Quiz.dll
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\Quiz.staticwebassets.runtime.json
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.sourcelink.json

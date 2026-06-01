@@ -28,7 +28,7 @@
               "RelativeDocumentMoniker": "Quiz\\wwwroot\\technologies.html",
               "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\technologies.html",
               "RelativeToolTip": "Quiz\\wwwroot\\technologies.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIQBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-06-01T09:13:49.952Z",
               "EditorCaption": ""
@@ -39,11 +39,12 @@
               "Title": "admin-update.html",
               "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-update.html",
               "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-update.html",
-              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-update.html",
-              "RelativeToolTip": "Quiz\\wwwroot\\admin-update.html",
-              "ViewState": "AgIAAHwBAAAAAAAAAAAAAOgAAAAgAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-update.html*",
+              "RelativeToolTip": "Quiz\\wwwroot\\admin-update.html*",
+              "ViewState": "AgIAAL0AAAAAAAAAAAAAAK4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-06-01T08:53:10.526Z"
+              "WhenOpened": "2026-06-01T08:53:10.526Z",
+              "EditorCaption": ""
             }
           ]
         }
