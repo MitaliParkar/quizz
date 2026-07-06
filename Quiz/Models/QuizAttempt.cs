@@ -13,4 +13,5 @@ public class QuizAttempt
 
     public Technology Technology { get; set; }
     public DateTime AttemptedOn { get; set; } = DateTime.UtcNow;
+    public int TimeTakenSeconds { get; set; }
 }

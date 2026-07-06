@@ -13,35 +13,52 @@
 
     <style>
         body {
-            background: linear-gradient(135deg, #eef2ff, #f8f9fa);
-            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .back-btn {
-            position: fixed;
-            top: 20px;
-            left: 20px;
+        .main-content {
+            flex: 1;
+            padding-bottom: 20px;
+        }
+        .quiz-wrapper {
+            max-width: 700px;
+            margin: 10px auto;
+            position: relative;
+        }
+
+        .back-btn-card {
+            position: absolute;
+            left: -120px;
+            top: 10px;
             background: white;
             border: none;
-            padding: 10px 16px;
             border-radius: 12px;
+            padding: 10px 18px;
             font-weight: 600;
             box-shadow: 0 6px 18px rgba(0,0,0,0.15);
             cursor: pointer;
+            transition: 0.2s;
         }
+
+            .back-btn-card:hover {
+                background: #f8f9fa;
+                transform: translateX(-4px);
+            }
 
         .quiz-card {
             max-width: 700px;
-            margin: 80px auto;
+            margin: 0 auto;
             background: white;
             border-radius: 20px;
-            padding: 36px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            padding: 18px;
+            box-shadow: 0 30px 60px rgba(0,0,0,.15);
         }
 
         .option-btn {
             width: 100%;
-            padding: 14px;
+            padding: 10px;
             border-radius: 16px;
             margin-bottom: 12px;
             font-weight: 600;
@@ -65,7 +82,7 @@
         }
 
         .progress {
-            margin: 10px 20px;
+            margin: 5px 20px;
             height: 10px;
             border-radius: 20px;
             overflow: hidden;
@@ -78,238 +95,337 @@
 </head>
 
 <body>
+    <div id="header"></div>
 
-    <button class="back-btn" onclick="goBack()">⬅ Back</button>
- 
-<div id="timerBar" class="text-end me-4 mt-3 fw-bold text-primary">
-    
-</div>
+    <main class="main-content">
 
-<div class="progress">
-        <div id="timerProgress" class="progress-bar"></div>
-    </div>
 
-    <div class="quiz-card text-center" id="quizBox">
-        Loading quiz...
-    </div>
+        <div id="timerBar"
+             class="text-end me-4 mt-2 fw-bold text-primary">
+            ⏱ 00:00
+        </div>
 
-    <script>
-        let questions = [];
-        let index = 0;
-        let answers = {};
+        <div class="progress">
+            <div id="timerProgress" class="progress-bar"></div>
+        </div>
 
-        const techId = localStorage.getItem("techId");
-        const level = localStorage.getItem("level");
-        const quizBox = document.getElementById("quizBox");
+        <!--<div class="quiz-card text-center" id="quizBox">
+            Loading quiz...
+        </div>-->
+        <div class="quiz-wrapper">
 
-        let startTime = Date.now();
-        let timerInterval;
+            <button class="back-btn-card"
+                    onclick="goBack()">
+                ⬅ Back
+            </button>
 
-        const totalTime = 60; 
+            <div class="quiz-card">
+                <div id="quizBox">
+                    Loading quiz...
+                </div>
+            </div>
 
-        async function loadQuiz() {
-            startTime = Date.now();
-            clearInterval(timerInterval);
-            startTimer();
+        </div>
 
-            const res = await fetch(`/api/play/questions?technologyId=${techId}&level=${level}`, {
-                credentials: "include"
-            });
+    </main>
 
-            questions = await res.json();
-            renderQuestion();
-        }
+    <div id="footer"></div>
 
-        function startTimer() {
-            const timerBar = document.getElementById("timerBar");
-            const progressBar = document.getElementById("timerProgress");
 
-            timerInterval = setInterval(() => {
-                const now = Date.now();
-                const elapsed = Math.floor((now - startTime) / 1000);
+        <script>
 
-                const mins = Math.floor(elapsed / 60);
-                const secs = elapsed % 60;
 
-                timerBar.textContent =
-                    `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            if (!localStorage.getItem("token")) {
+                window.location.href = "index.html";
+            }
 
-                let percent = (elapsed / totalTime) * 100;
-                if (percent > 100) percent = 100;
+            fetch("shared/header.html")
+                .then(r => r.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
 
-                progressBar.style.width = percent + "%";
+                    loadUser();
+                    setPageTitle();
+                });
 
-                if (percent < 40) {
-                    progressBar.className = "progress-bar bg-success";
-                } else if (percent < 75) {
-                    progressBar.className = "progress-bar bg-warning";
-                } else {
-                    progressBar.className = "progress-bar bg-danger";
+            fetch("/shared/footer.html")
+                .then(r => r.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+
+
+            function loadUser() {
+                const username = localStorage.getItem("username");
+                const email = localStorage.getItem("email");
+
+                const userElement = document.getElementById("username");
+
+                if (userElement) {
+                    userElement.innerText =
+                        username && username !== "undefined"
+                            ? username
+                            : (email || "User");
                 }
 
-                if (elapsed >= totalTime) {
-                    clearInterval(timerInterval);
-                    submitQuiz();
+                const emailElement = document.getElementById("userEmail");
+
+                if (emailElement) {
+                    emailElement.innerText = email || "";
                 }
+            }
 
-            }, 1000);
-        }
+            function logout() {
+                localStorage.clear();
+                window.location.href = "index.html";
+            }
 
-        function renderQuestion() {
-            const q = questions[index];
-            quizBox.innerHTML = "";
+            function toggleTheme() {
+                document.body.classList.toggle("dark");
 
-            const progress = document.createElement("div");
-            progress.className = "text-end text-muted mb-3";
-            progress.textContent = `Question ${index + 1} of ${questions.length}`;
+                localStorage.setItem("darkMode",
+                    document.body.classList.contains("dark"));
+            }
 
-            const title = document.createElement("h4");
-            title.className = "mb-4";
-            title.textContent = q.questionText;
+            if (localStorage.getItem("darkMode") === "true") {
+                document.body.classList.add("dark");
+            }
 
-            quizBox.appendChild(progress);
-            quizBox.appendChild(title);
+            function setPageTitle() {
+                const tech = localStorage.getItem("techName") || "";
+                const level = localStorage.getItem("level") || "";
 
-            q.options.forEach(o => {
-                const btn = document.createElement("button");
-                btn.className = "option-btn";
-                btn.textContent = o.optionText;
+                document.getElementById("pageTitle").innerText =
+                    tech + " → " + level;
+            }
 
-                if (answers[q.id] === o.id)
-                    btn.classList.add("selected");
+            let questions = [];
+            let index = 0;
+            let answers = {};
 
-                btn.onclick = () => {
-                    answers[q.id] = o.id;
+            const techId = localStorage.getItem("techId");
+            const level = localStorage.getItem("level");
+            const quizBox = document.getElementById("quizBox");
+
+            let startTime = Date.now();
+            let timerInterval;
+
+            const totalTime = 60;
+
+            async function loadQuiz() {
+                startTime = Date.now();
+                clearInterval(timerInterval);
+                startTimer();
+
+                const res = await fetch(`/api/play/questions?technologyId=${techId}&level=${level}`, {
+                    //credentials: "include"
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + localStorage.getItem("token")
+                    }
+                });
+
+                questions = await res.json();
+                renderQuestion();
+            }
+
+            function startTimer() {
+                const timerBar = document.getElementById("timerBar");
+                const progressBar = document.getElementById("timerProgress");
+
+                timerInterval = setInterval(() => {
+                    const now = Date.now();
+                    const elapsed = Math.floor((now - startTime) / 1000);
+
+                    const mins = Math.floor(elapsed / 60);
+                    const secs = elapsed % 60;
+
+                    timerBar.textContent =
+                        `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                    let percent = (elapsed / totalTime) * 100;
+                    if (percent > 100) percent = 100;
+
+                    progressBar.style.width = percent + "%";
+
+                    if (percent < 40) {
+                        progressBar.className = "progress-bar bg-success";
+                    } else if (percent < 75) {
+                        progressBar.className = "progress-bar bg-warning";
+                    } else {
+                        progressBar.className = "progress-bar bg-danger";
+                    }
+
+                    if (elapsed >= totalTime) {
+                        clearInterval(timerInterval);
+                        submitQuiz();
+                    }
+
+                }, 1000);
+            }
+
+            function renderQuestion() {
+                const q = questions[index];
+                quizBox.innerHTML = "";
+
+                const progress = document.createElement("div");
+                progress.className = "text-end text-muted mb-2";
+                progress.textContent = `Question ${index + 1} of ${questions.length}`;
+
+                const title = document.createElement("h4");
+                title.className = "mb-4";
+                title.textContent = q.questionText;
+
+                quizBox.appendChild(progress);
+                quizBox.appendChild(title);
+
+                q.options.forEach(o => {
+                    const btn = document.createElement("button");
+                    btn.className = "option-btn";
+                    btn.textContent = o.optionText;
+
+                    if (answers[q.id] === o.id)
+                        btn.classList.add("selected");
+
+                    btn.onclick = () => {
+                        answers[q.id] = o.id;
+                        renderQuestion();
+                    };
+
+                    quizBox.appendChild(btn);
+                });
+
+                const nav = document.createElement("div");
+                nav.className = "d-flex justify-content-between mt-4";
+
+                const prevBtn = document.createElement("button");
+                prevBtn.className = "btn btn-secondary";
+                prevBtn.textContent = "Previous";
+                prevBtn.disabled = index === 0;
+                prevBtn.onclick = () => {
+                    index--;
                     renderQuestion();
                 };
 
-                quizBox.appendChild(btn);
-            });
+                const nextBtn = document.createElement("button");
+                nextBtn.className = "btn btn-primary";
+                nextBtn.textContent =
+                    index === questions.length - 1 ? "Finish" : "Next";
+                nextBtn.disabled = !answers[q.id];
 
-            const nav = document.createElement("div");
-            nav.className = "d-flex justify-content-between mt-4";
+                nextBtn.onclick = () => {
+                    if (index < questions.length - 1) {
+                        index++;
+                        renderQuestion();
+                    } else {
+                        submitQuiz();
+                    }
+                };
 
-            const prevBtn = document.createElement("button");
-            prevBtn.className = "btn btn-secondary";
-            prevBtn.textContent = "Previous";
-            prevBtn.disabled = index === 0;
-            prevBtn.onclick = () => {
-                index--;
-                renderQuestion();
-            };
+                nav.appendChild(prevBtn);
+                nav.appendChild(nextBtn);
+                quizBox.appendChild(nav);
+            }
 
-            const nextBtn = document.createElement("button");
-            nextBtn.className = "btn btn-primary";
-            nextBtn.textContent =
-                index === questions.length - 1 ? "Finish" : "Next";
-            nextBtn.disabled = !answers[q.id];
+            async function submitQuiz() {
+                clearInterval(timerInterval);
 
-            nextBtn.onclick = () => {
-                if (index < questions.length - 1) {
-                    index++;
-                    renderQuestion();
-                } else {
-                    submitQuiz();
+                let score = 0;
+
+                for (const q of questions) {
+                    const res = await fetch("/api/play/submit", {
+                        method: "POST",
+                        //headers: { "Content-Type": "application/json" },
+                        //credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + localStorage.getItem("token")
+                        },
+                        body: JSON.stringify({
+                            questionId: q.id,
+                            optionId: answers[q.id]
+                        })
+                    });
+
+                    const r = await res.json();
+                    if (r.correct) score++;
                 }
-            };
 
-            nav.appendChild(prevBtn);
-            nav.appendChild(nextBtn);
-            quizBox.appendChild(nav);
-        }
+                const endTime = Date.now();
+                const timeTaken = Math.floor((endTime - startTime) / 1000);
+                let percent = Math.round((score / questions.length) * 100);
 
-        async function submitQuiz() {
-            clearInterval(timerInterval);
-
-            let score = 0;
-
-            for (const q of questions) {
-                const res = await fetch("/api/play/submit", {
+                await fetch("/api/play/save-attempt", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + localStorage.getItem("token")
+                    },
                     body: JSON.stringify({
-                        questionId: q.id,
-                        optionId: answers[q.id]
+                        technologyId: techId,
+                        score: score,
+                        total: questions.length
                     })
                 });
 
-                const r = await res.json();
-                if (r.correct) score++;
+
+                quizBox.innerHTML = `
+                                    <div class="text-center">
+                                        <h2 class="mb-4">🎉 Quiz Completed</h2>
+
+                                        <div class="p-3 mb-3 rounded shadow-sm" style="background:#f8f9fa;">
+                                            <h4>✅ Score</h4>
+                                            <h2 style="color:${percent >= 50 ? 'green' : 'red'}">
+                                                ${score}/${questions.length}
+                                            </h2>
+                                            <p>Performance: ${percent}%</p>
+                                        </div>
+
+                                        <div class="d-flex justify-content-around mb-4">
+                                            <div><h6>📊 Total</h6><strong>${questions.length}</strong></div>
+                                            <div><h6>⏱ Time</h6><strong>${timeTaken}s</strong></div>
+                                        </div>
+
+                                        <div style="max-width:300px; margin:auto;">
+                                            <canvas id="resultChart"></canvas>
+                                        </div>
+
+                                        <button class="btn btn-success mt-3 me-2" onclick="restartQuiz()">🔄 Restart</button>
+                                        <button class="btn btn-outline-secondary mt-3" onclick="goBack()">⬅ Back</button>
+                                    </div>
+                                `;
+
+                const ctx = document.getElementById("resultChart");
+
+                new Chart(ctx, {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Correct ✅", "Incorrect ❌"],
+                        datasets: [{
+                            data: [score, questions.length - score],
+                            backgroundColor: ["#28a745", "#dc3545"]
+                        }]
+                    },
+                    options: {
+                        plugins: {
+                            legend: { position: "bottom" }
+                        }
+                    }
+                });
             }
 
-            const endTime = Date.now();
-            const timeTaken = Math.floor((endTime - startTime) / 1000);
-            let percent = Math.round((score / questions.length) * 100);
+            function restartQuiz() {
+                index = 0;
+                answers = {};
+                loadQuiz();
+            }
 
-            await fetch("/api/play/save-attempt", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({
-                    technologyId: techId,
-                    score: score,
-                    total: questions.length
-                })
-            });
+            function goBack() {
+                window.location.href = "technologies.html";
+            }
 
-            quizBox.innerHTML = `
-            <div class="text-center">
-                <h2 class="mb-4">🎉 Quiz Completed</h2>
-
-                <div class="p-3 mb-3 rounded shadow-sm" style="background:#f8f9fa;">
-                    <h4>✅ Score</h4>
-                    <h2 style="color:${percent >= 50 ? 'green' : 'red'}">
-                        ${score}/${questions.length}
-                    </h2>
-                    <p>Performance: ${percent}%</p>
-                </div>
-
-                <div class="d-flex justify-content-around mb-4">
-                    <div><h6>📊 Total</h6><strong>${questions.length}</strong></div>
-                    <div><h6>⏱ Time</h6><strong>${timeTaken}s</strong></div>
-                </div>
-
-                <div style="max-width:300px; margin:auto;">
-                    <canvas id="resultChart"></canvas>
-                </div>
-
-                <button class="btn btn-success mt-3 me-2" onclick="restartQuiz()">🔄 Restart</button>
-                <button class="btn btn-outline-secondary mt-3" onclick="goBack()">⬅ Back</button>
-            </div>
-        `;
-
-            const ctx = document.getElementById("resultChart");
-
-            new Chart(ctx, {
-                type: "doughnut",
-                data: {
-                    labels: ["Correct ✅", "Incorrect ❌"],
-                    datasets: [{
-                        data: [score, questions.length - score],
-                        backgroundColor: ["#28a745", "#dc3545"]
-                    }]
-                },
-                options: {
-                    plugins: {
-                        legend: { position: "bottom" }
-                    }
-                }
-            });
-        }
-
-        function restartQuiz() {
-            index = 0;
-            answers = {};
             loadQuiz();
-        }
-
-        function goBack() {
-            window.location.href = "technologies.html";
-        }
-
-        loadQuiz();
-    </script>
+        </script>
 
 </body>
 </html>

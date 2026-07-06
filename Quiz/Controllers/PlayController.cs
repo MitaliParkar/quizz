@@ -9,6 +9,7 @@ using System.Security.Claims;
 
 namespace Quiz.Controllers
 {
+    [Authorize(Roles = "Admin,User")]
     [ApiController]
     [Route("api/play")]
     public class PlayController : ControllerBase
@@ -41,7 +42,11 @@ namespace Quiz.Controllers
         {
             
             var questions = await _db.Questions
-                .Where(q => q.TechnologyId == technologyId && q.Level == level)
+                //.Where(q => q.TechnologyId == technologyId && q.Level == level)
+                .Where(q => q.TechnologyId == technologyId &&
+                    q.Level != null &&
+                    q.Level.Trim().ToLower() == level.Trim().ToLower()
+                 )
                 .Include(q => q.Options)
                 .ToListAsync();
 
@@ -69,6 +74,21 @@ namespace Quiz.Controllers
                         o.OptionText
                     })
             }));
+        }
+
+        [HttpGet("levels")]
+        public async Task<IActionResult> GetLevels(int technologyId)
+        {
+            var levels = await _db.Questions
+                .Where(q => q.TechnologyId == technologyId)
+                .GroupBy(q => q.Level)
+                .Select(g => new {
+                    level = g.Key,
+                    count = g.Count()
+                })
+                .ToListAsync();
+
+            return Ok(levels);
         }
 
         [HttpPost("submit")]

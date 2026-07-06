@@ -11,9 +11,12 @@ namespace Quiz.Models
 
         public bool IsActive { get; set; } = true;
 
-       
+        public DateTime? StartDateTime { get; set; }
 
-       
+        public DateTime? EndDateTime { get; set; }
+
+
+
         public ICollection<Question> Questions { get; set; } = new List<Question>();
     }
 }

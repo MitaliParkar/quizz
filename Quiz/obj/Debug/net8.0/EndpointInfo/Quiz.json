@@ -336,18 +336,6 @@
         }
       }
     },
-    "/api/auth/logout": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/auth/update-profile": {
       "post": {
         "tags": [
@@ -419,6 +407,28 @@
               "type": "integer",
               "format": "int32",
               "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/play/levels": {
+      "get": {
+        "tags": [
+          "Play"
+        ],
+        "parameters": [
+          {
+            "name": "technologyId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],
@@ -639,6 +649,10 @@
           "total": {
             "type": "integer",
             "format": "int32"
+          },
+          "timeTakenSeconds": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -688,6 +702,19 @@
         },
         "additionalProperties": false
       }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Enter: Bearer {your JWT token}",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
 }

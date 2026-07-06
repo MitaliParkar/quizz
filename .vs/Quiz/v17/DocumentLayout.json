@@ -3,12 +3,92 @@
   "WorkspaceRootPath": "C:\\Users\\2421014\\source\\repos\\Quiz\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\controllers\\playcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\controllers\\playcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\models\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\models\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\models\\technology.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\models\\technology.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\models\\quizattempt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\models\\quizattempt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\migrations\\20260706153459_attempt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\migrations\\20260706153459_attempt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Migrations\\20260706153218_AddTechnologySchedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Quiz\\Migrations\\20260706153218_AddTechnologySchedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\play.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\play.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\levels.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\levels.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\technologies.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\technologies.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\shared\\footer.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\shared\\footer.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\shared\\header.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\shared\\header.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\register.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\register.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\admin-login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\admin-login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\admin-user.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\admin-user.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\admin-delete.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\admin-delete.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\admin-update.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\admin-update.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\admin-create.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\admin-create.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\admin-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\admin-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|c:\\users\\2421014\\source\\repos\\quiz\\quiz\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{07203B09-6BE1-489A-BFCE-398230FFAF1F}|Quiz\\Quiz.csproj|solutionrelative:quiz\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,33 +98,283 @@
       "DocumentGroups": [
         {
           "DockedWidth": 210,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AuthDtos.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Models\\AuthDtos.cs",
+              "RelativeDocumentMoniker": "Quiz\\Models\\AuthDtos.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Models\\AuthDtos.cs",
+              "RelativeToolTip": "Quiz\\Models\\AuthDtos.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAADwvyEAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-06T15:35:40.311Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "QuizAttempt.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Models\\QuizAttempt.cs",
+              "RelativeDocumentMoniker": "Quiz\\Models\\QuizAttempt.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Models\\QuizAttempt.cs",
+              "RelativeToolTip": "Quiz\\Models\\QuizAttempt.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAA1wA8AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-06T15:33:47.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Technology.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Models\\Technology.cs",
+              "RelativeDocumentMoniker": "Quiz\\Models\\Technology.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Models\\Technology.cs",
+              "RelativeToolTip": "Quiz\\Models\\Technology.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA7wA8AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-06T15:31:11.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "PlayController.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Controllers\\PlayController.cs",
+              "RelativeDocumentMoniker": "Quiz\\Controllers\\PlayController.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Controllers\\PlayController.cs",
+              "RelativeToolTip": "Quiz\\Controllers\\PlayController.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAkwH8AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T16:50:34.149Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Quiz\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Quiz\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAowM8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T05:32:43.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "20260706153459_Attempt.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Migrations\\20260706153459_Attempt.cs",
+              "RelativeDocumentMoniker": "Quiz\\Migrations\\20260706153459_Attempt.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Migrations\\20260706153459_Attempt.cs",
+              "RelativeToolTip": "Quiz\\Migrations\\20260706153459_Attempt.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBEAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-06T15:35:00.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "20260706153218_AddTechnologySchedule.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Migrations\\20260706153218_AddTechnologySchedule.cs",
+              "RelativeDocumentMoniker": "Quiz\\Migrations\\20260706153218_AddTechnologySchedule.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Migrations\\20260706153218_AddTechnologySchedule.cs",
+              "RelativeToolTip": "Quiz\\Migrations\\20260706153218_AddTechnologySchedule.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-06T15:32:18.624Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "levels.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\levels.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\levels.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\levels.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\levels.html",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAAAHQAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-04T15:49:04.306Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "technologies.html",
               "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\technologies.html",
               "RelativeDocumentMoniker": "Quiz\\wwwroot\\technologies.html",
               "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\technologies.html",
               "RelativeToolTip": "Quiz\\wwwroot\\technologies.html",
-              "ViewState": "AgIAAIQBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADsBAAAAAAAAAAAAAE0BAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-06-01T09:13:49.952Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 10,
+              "Title": "footer.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\shared\\footer.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\shared\\footer.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\shared\\footer.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\shared\\footer.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-07-03T16:52:51.823Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "play.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\play.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\play.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\play.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\play.html",
+              "ViewState": "AgIAAAABAAAAAAAAAAAWwAcBAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-09T06:02:23.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "header.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\shared\\header.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\shared\\header.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\shared\\header.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\shared\\header.html",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAKwAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-18T06:52:09.52Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "register.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\register.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\register.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\register.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\register.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-04T15:42:07.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "admin-login.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-login.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-login.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-login.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\admin-login.html",
+              "ViewState": "AgIAACgAAAAAAAAAAAAgwJUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-18T05:25:13.761Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "admin-user.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-user.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-user.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-user.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\admin-user.html",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAqwCMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-05T09:44:00.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "admin-delete.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-delete.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-delete.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-delete.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\admin-delete.html",
+              "ViewState": "AgIAABgBAAAAAAAAAAAgwDEBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-05T09:38:47.545Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "admin-update.html",
               "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-update.html",
               "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-update.html",
               "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-update.html",
               "RelativeToolTip": "Quiz\\wwwroot\\admin-update.html",
-              "ViewState": "AgIAAL0AAAAAAAAAAAAAAK4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAFQBAAAAAAAAAAAgwG0BAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-06-01T08:53:10.526Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-01T08:53:10.526Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "admin-create.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-create.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-create.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-create.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\admin-create.html",
+              "ViewState": "AgIAAKQBAAAAAAAAAAAgwL0BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-05T09:35:07.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "admin-dashboard.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-dashboard.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\admin-dashboard.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\admin-dashboard.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\admin-dashboard.html",
+              "ViewState": "AgIAAIUBAAAAAAAAAAAgwJgBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-05T06:22:26.731Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Program.cs",
+              "RelativeDocumentMoniker": "Quiz\\Program.cs",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\Program.cs",
+              "RelativeToolTip": "Quiz\\Program.cs",
+              "ViewState": "AgIAAL0AAAAAAAAAAADwv8MAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T05:30:03.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\appsettings.json",
+              "RelativeDocumentMoniker": "Quiz\\appsettings.json",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\appsettings.json",
+              "RelativeToolTip": "Quiz\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-09T05:32:26.654Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "Quiz\\wwwroot\\index.html",
+              "ToolTip": "C:\\Users\\2421014\\source\\repos\\Quiz\\Quiz\\wwwroot\\index.html",
+              "RelativeToolTip": "Quiz\\wwwroot\\index.html",
+              "ViewState": "AgIAALoAAAAAAAAAAAAkwNoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-09T05:57:11.194Z"
             }
           ]
         }

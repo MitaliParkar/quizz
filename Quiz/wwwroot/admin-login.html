@@ -78,6 +78,36 @@
     </div>
 
     <script>
+        //async function login() {
+        //    msg.innerText = "";
+
+        //    if (!email.value) {
+        //        msg.innerText = "Email is required";
+        //        return;
+        //    }
+
+        //    if (!password.value) {
+        //        msg.innerText = "Password is required";
+        //        return;
+        //    }
+
+        //    const res = await fetch("/api/auth/login", {
+        //        method: "POST",
+        //        headers: { "Content-Type": "application/json" },
+        //        credentials: "include",
+        //        body: JSON.stringify({
+        //            email: email.value,
+        //            password: password.value
+        //        })
+        //    });
+
+        //    if (res.ok) {
+        //        location.href = "admin-dashboard.html";
+        //    } else {
+        //        msg.innerText = "Invalid admin credentials";
+        //    }
+        //}
+
         async function login() {
             msg.innerText = "";
 
@@ -94,7 +124,6 @@
             const res = await fetch("/api/auth/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                credentials: "include",
                 body: JSON.stringify({
                     email: email.value,
                     password: password.value
@@ -102,7 +131,19 @@
             });
 
             if (res.ok) {
+                const data = await res.json();
+
+                // ✅ ✅ STORE JWT TOKEN (MOST IMPORTANT)
+                localStorage.setItem("token", data.token);
+
+                // Optional: store user info
+                if (data.username) {
+                    localStorage.setItem("username", data.username);
+                }
+
+                // ✅ redirect
                 location.href = "admin-dashboard.html";
+
             } else {
                 msg.innerText = "Invalid admin credentials";
             }

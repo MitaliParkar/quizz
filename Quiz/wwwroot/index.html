@@ -121,8 +121,60 @@
 
         const emailRegex = /^[a-zA-Z0-9._%+-]+@mail\.com$/;
 
-        async function login() {
+        //async function login() {
 
+        //    msg.innerText = "";
+
+        //    if (!emailRegex.test(email.value)) {
+        //        msg.innerText = "Email must end with @mail.com";
+        //        return;
+        //    }
+
+        //    if (!password.value) {
+        //        msg.innerText = "Password is required";
+        //        return;
+        //    }
+
+        //    const res = await fetch("/api/auth/login", {
+        //        method: "POST",
+        //        headers: { "Content-Type": "application/json" },
+        //        credentials: "include",
+        //        body: JSON.stringify({
+        //            email: email.value,
+        //            password: password.value
+        //        })
+        //    });
+
+        //    if (res.ok) {
+
+        //        let data = null;
+
+        //        try {
+        //            data = await res.json();
+        //            console.log("LOGIN RESPONSE:", data);
+        //        } catch (e) {
+        //            console.log("No JSON response", e);
+        //        }
+
+
+        //        if (data) {
+        //            if (data.username) {
+        //                localStorage.setItem("username", data.username);
+        //            }
+
+        //            if (data.email) {
+        //                localStorage.setItem("email", data.email);
+        //            }
+        //        }
+
+        //        location.href = "technologies.html";
+        //    }
+        //    else {
+        //        msg.innerText = "Invalid credentials";
+        //    }
+        //}
+
+        async function login() {
             msg.innerText = "";
 
             if (!emailRegex.test(email.value)) {
@@ -138,7 +190,6 @@
             const res = await fetch("/api/auth/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                credentials: "include",
                 body: JSON.stringify({
                     email: email.value,
                     password: password.value
@@ -146,30 +197,22 @@
             });
 
             if (res.ok) {
+                const data = await res.json();
 
-                let data = null;
+                // ✅ ✅ IMPORTANT (JWT FIX)
+                localStorage.setItem("token", data.token); 
 
-                try {
-                    data = await res.json();
-                    console.log("LOGIN RESPONSE:", data);
-                } catch (e) {
-                    console.log("No JSON response", e);
+                // existing code
+                if (data.username) {
+                    localStorage.setItem("username", data.username);
+                }
+                if (data.email) {
+                    localStorage.setItem("email", data.email);
                 }
 
-
-                if (data) {
-                    if (data.username) {
-                        localStorage.setItem("username", data.username);
-                    }
-
-                    if (data.email) {
-                        localStorage.setItem("email", data.email);  
-                    }
-                }
-
+                // redirect
                 location.href = "technologies.html";
-            }
-            else {
+            } else {
                 msg.innerText = "Invalid credentials";
             }
         }

@@ -1,13 +1,6 @@
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.csproj.AssemblyReference.cache
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\rpswa.dswa.cache.json
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.AssemblyInfoInputs.cache
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.AssemblyInfo.cs
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.csproj.CoreCompileInputs.cache
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.MvcApplicationPartsAssemblyInfo.cs
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\appsettings.json
+C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\Quiz.staticwebassets.runtime.json
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\Quiz.staticwebassets.endpoints.json
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\Quiz.exe
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\Quiz.deps.json
@@ -128,6 +121,15 @@ C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\runtimes\win\lib\net6.0
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
 C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.csproj.AssemblyReference.cache
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.AssemblyInfoInputs.cache
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.AssemblyInfo.cs
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.csproj.CoreCompileInputs.cache
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.sourcelink.json
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\rjimswa.dswa.cache.json
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
@@ -143,5 +145,4 @@ C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\refint\Quiz.dll
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.pdb
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.genruntimeconfig.cache
 C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\ref\Quiz.dll
-C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\Quiz.staticwebassets.runtime.json
-C:\Users\2421014\source\repos\Quiz\Quiz\obj\Debug\net8.0\Quiz.sourcelink.json
+C:\Users\2421014\source\repos\Quiz\Quiz\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

@@ -11,11 +11,19 @@
         body {
             background: #f4f7fc;
             font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
         .container-box {
             max-width: 600px;
-            margin: 120px auto;
+            margin: 0 auto;
             background: #ffffff;
             border-radius: 18px;
             padding: 40px;
@@ -64,35 +72,175 @@
 </head>
 
 <body>
+    <div id="header"></div>
+    <main class="main-content">
+        <div class="container-box">
+            <h2 class="mb-4">Choose Difficulty Level</h2>
 
-    <div class="container-box">
-        <h2 class="mb-4">Choose Difficulty Level</h2>
+            <button class="level-btn beginner"
+                    onclick="selectLevel('Beginner')">
+                Beginner
+            </button>
 
-        <button class="level-btn beginner"
-                onclick="selectLevel('Beginner')">
-            Beginner
-        </button>
+            <button class="level-btn intermediate"
+                    onclick="selectLevel('Intermediate')">
+                Intermediate
+            </button>
 
-        <button class="level-btn intermediate"
-                onclick="selectLevel('Intermediate')">
-            Intermediate
-        </button>
+            <button class="level-btn advanced"
+                    onclick="selectLevel('Advanced')">
+                Advanced
+            </button>
 
-        <button class="level-btn advanced"
-                onclick="selectLevel('Advanced')">
-            Advanced
-        </button>
-
-        <a href="technologies.html" class="back-link">
-            ← Back to Technologies
-        </a>
-    </div>
+            <a href="technologies.html" class="back-link">
+                ← Back to Technologies
+            </a>
+        </div>
+    </main>
+    <div id="footer"></div>
+   
+    
 
     <script>
-function selectLevel(level) {
-    localStorage.setItem("level", level);
-    window.location.href = "play.html";
-}
+        fetch("shared/header.html")
+            .then(r => r.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+
+                loadUser();
+                setPageTitle();
+            });
+        fetch("/shared/footer.html")
+            .then(r => r.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        //function loadUser() {
+        //    const token = localStorage.getItem("token");
+        //    if (!token) return;
+
+        //    const payload = JSON.parse(atob(token.split('.')[1]));
+
+        //    document.getElementById("username").innerText =
+        //        payload.name || payload.email;
+
+        //    document.getElementById("userEmail").innerText =
+        //        payload.email;
+        //}
+
+        function loadUser() {
+            const username = localStorage.getItem("username");
+            const email = localStorage.getItem("email");
+
+            document.getElementById("username").innerText =
+                username || email || "User";
+
+            document.getElementById("userEmail").innerText =
+                email || "";
+        }
+
+        function setPageTitle() {
+            const tech = localStorage.getItem("techName") || "";
+            document.getElementById("pageTitle").innerText =
+                tech + " → Select Level";
+        }
+        function logout() {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+
+            localStorage.setItem("darkMode",
+                document.body.classList.contains("dark"));
+        }
+
+        if (localStorage.getItem("darkMode") === "true") {
+            document.body.classList.add("dark");
+        }
+
+
+
+        const techId = localStorage.getItem("techId");
+
+        async function checkLevel(level) {
+
+            const res = await fetch(
+                `/api/play/questions?technologyId=${techId}&level=${level}&count=1`,
+                {
+                    headers: {
+                        "Authorization": "Bearer " + localStorage.getItem("token")
+                    }
+                });
+            const data = await res.json();
+
+            return Array.isArray(data) && data.length > 0;
+        }
+
+        async function loadLevels() {
+
+            const container = document.querySelector(".container-box");
+
+            container.innerHTML = `<h2 class="mb-4">Choose Difficulty Level</h2>`;
+
+            const levels = [
+                { name: "Beginner", class: "beginner" },
+                { name: "Intermediate", class: "intermediate" },
+                { name: "Advanced", class: "advanced" }
+            ];
+
+            let anyLevel = false;
+
+            for (const lvl of levels) {
+
+                let exists = false;
+
+                try {
+                    exists = await checkLevel(lvl.name);
+                } catch {
+                    exists = false;
+                }
+
+                if (exists) {
+                    anyLevel = true;
+
+                    container.innerHTML += `
+                                    <button class="level-btn ${lvl.class}"
+                                            onclick="selectLevel('${lvl.name}')">
+                                        ${lvl.name}
+                                    </button>
+                                `;
+                }
+            }
+
+            if (!anyLevel) {
+                container.innerHTML += `
+                                <div class="text-danger fw-bold mt-2">
+                                    ❌ No questions available for this technology
+                                </div>
+                            `;
+            }
+
+            container.innerHTML += `
+                            <button class="btn btn-outline-secondary mt-3"
+                                    onclick="goBack()">
+                                ← Back to Technologies
+                            </button>
+                        `;
+        }
+
+        function selectLevel(level) {
+            localStorage.setItem("level", level);
+            window.location.href = "play.html";
+        }
+
+        function goBack() {
+            window.location.href = "technologies.html";
+        }
+
+        loadLevels();
+
     </script>
 
 </body>

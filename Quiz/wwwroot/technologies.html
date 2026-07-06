@@ -1,7 +1,4 @@
 ﻿
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,13 +7,16 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <style>
-
         body {
             background: linear-gradient(135deg,#f4f7fc,#e9efff);
             font-family: 'Segoe UI', sans-serif;
             transition: 0.3s;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
             body.dark {
@@ -35,6 +35,14 @@
                 body.dark .history-overlay {
                     background: rgba(0,0,0,0.95);
                 }
+                body.dark .lb-card {
+                    background: #1e293b;
+                    color: white;
+                }
+        .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
 
         .top-nav {
             background: white;
@@ -97,6 +105,9 @@
             background: rgba(255,255,255,0.7);
             border-radius: 15px;
         }
+        .leaderboard-dialog {
+            max-width: 750px;
+        }
 
         .lb-row {
             display: flex;
@@ -151,12 +162,129 @@
                 padding: 20px;
                 border-radius: 12px;
             }
+
+        .lb-card {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .lb-tech-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0d6efd;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .lb-table {
+            width: 100%;
+        }
+
+        .lb-header,
+        .lb-user-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 80px;
+        
+        }
+
+        .lb-header {
+            font-weight: 700;
+            color: #0f766e;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .lb-user-row {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .lb-user-row:last-child {
+                border-bottom: none;
+            }
+
+        .lb-rank {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .lb-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lb-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #6f42c1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .lb-score {
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .rank-gold {
+            color: #f59e0b;
+        }
+
+        .rank-silver {
+            color: #6b7280;
+        }
+
+        .rank-bronze {
+            color: #b45309;
+        }
+        .main-content {
+            flex: 1;
+        }
     </style>
 </head>
 
 <body>
+    <div id="header"></div>
+    <div class="modal fade"
+         id="leaderboardModal"
+         tabindex="-1">
 
-    <div class="top-nav">
+        <div class="modal-dialog leaderboard-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h4 class="modal-title">
+                        🏆 Leaderboard
+                    </h4>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="leaderboardSection"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!--<div class="top-nav">
 
         <div id="profileBox" onclick="openProfile()">
             <div id="avatar"></div>
@@ -168,39 +296,104 @@
             <button class="btn btn-danger" onclick="logout()">Logout</button>
         </div>
 
-    </div>
+    </div>-->
 
-    <div class="container mt-5">
+    <main class="main-content">
 
-        <h2 class="text-center mb-5">Choose a Technology</h2>
+        <div class="container mt-5">
 
-        <div id="cards" class="row g-4"></div>
+            <h2 class="text-center mb-5">Choose a Technology</h2>
 
-        <hr>
+            <div id="cards" class="row g-4"></div>
 
-        <h3 class="text-center mt-4">🏆 Leaderboard 🚀</h3>
+        </div>
 
-        <div id="leaderboardSection"></div>
-
-    </div>
+    </main>
 
     <div id="profileModal">
         <div class="box text-center">
-            <h5>Profile</h5>
+            <!--<h5>Profile</h5>
             <input id="profileNameInput" class="form-control mb-2">
-            <input id="profileEmail" class="form-control mb-3" disabled>
+            <input id="profileEmail" class="form-control mb-3" disabled>-->
+            <h5>Update Profile</h5>
+
+            <label class="form-label">Name</label>
+            <input id="profileNameInput"
+                   class="form-control mb-3"
+                   placeholder="Enter your name">
+
+            <label class="form-label">Email</label>
+            <input id="profileEmail"
+                   class="form-control mb-3"
+                   disabled>
 
             <button onclick="saveProfile()" class="btn btn-primary w-100 mb-2">Save</button>
             <button onclick="closeProfile()" class="btn btn-secondary w-100">Close</button>
         </div>
     </div>
-
-
+    <div id="footer"></div>
 
     <script>
 
-        function toggleDark() {
+
+        //fetch("shared/header.html")
+        //    .then(r => r.text())
+        //    .then(data => {
+        //        document.getElementById("header").innerHTML = data;
+
+        //        loadUser();
+        //        setProfile();
+        //        setPageTitle();
+
+
+
+        //    });
+
+        //fetch("shared/header.html")
+        fetch("/shared/header.html?v=" + new Date().getTime())
+            .then(r => r.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+
+                window.openProfile = openProfile;
+                window.closeProfile = closeProfile;
+                window.logout = logout;
+                window.toggleTheme = toggleTheme;
+                window.openLeaderboard = openLeaderboard;
+
+                loadUser();
+                setProfile();
+                setPageTitle();
+            });
+        fetch("/shared/footer.html")
+            .then(r => r.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+
+        function loadUser() {
+            let username = localStorage.getItem("username");
+            let email = localStorage.getItem("email");
+
+            if (document.getElementById("username")) {
+                document.getElementById("username").innerText =
+                    username || email || "User";
+            }
+
+            if (document.getElementById("userEmail")) {
+                document.getElementById("userEmail").innerText =
+                    email || "";
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+
+        function toggleTheme() {
             document.body.classList.toggle("dark");
+
             localStorage.setItem("darkMode",
                 document.body.classList.contains("dark"));
         }
@@ -209,11 +402,34 @@
             document.body.classList.add("dark");
         }
 
+        //function toggleDark() {
+        //    document.body.classList.toggle("dark");
+        //    localStorage.setItem("darkMode",
+        //        document.body.classList.contains("dark"));
+        //}
+
+        if (localStorage.getItem("darkMode") === "true") {
+            document.body.classList.add("dark");
+        }
+
+        //function setProfile() {
+        //    let user = localStorage.getItem("username") || "";
+
+        //    const nameEl = document.getElementById("profileName");
+        //    const avatarEl = document.getElementById("avatar");
+
+        //    if (nameEl) nameEl.innerText = user;
+        //    if (avatarEl) avatarEl.innerText =
+        //        user ? user.charAt(0).toUpperCase() : "";
+        //}
         function setProfile() {
             let user = localStorage.getItem("username") || "";
-            document.getElementById("profileName").innerText = user;
-            document.getElementById("avatar").innerText =
-                user.charAt(0).toUpperCase();
+
+            const usernameEl = document.getElementById("username");
+
+            if (usernameEl) {
+                usernameEl.innerText = user;
+            }
         }
 
         function openProfile() {
@@ -231,27 +447,80 @@
             document.getElementById("profileModal").style.display = "none";
         }
 
+        //async function saveProfile() {
+        //    const name = document.getElementById("profileNameInput").value;
+        //    const email = document.getElementById("profileEmail").value;
+
+        //    const res = await fetch("/api/auth/update-profile", {
+        //        method: "POST",
+        //        headers: { "Content-Type": "application/json" },
+        //        //credentials: "include",
+
+        //        "Content-Type": "application/json",
+        //        "Authorization": "Bearer " + localStorage.getItem("token")
+
+        //        body: JSON.stringify({ name, email })
+        //    });
+
+        //    if (res.ok) {
+        //        const data = await res.json();
+
+        //        localStorage.setItem("username", data.username);
+        //        localStorage.setItem("email", data.email);
+
+        //        setProfile();
+        //        closeProfile();
+        //    }
+        //}
+
         async function saveProfile() {
+
             const name = document.getElementById("profileNameInput").value;
             const email = document.getElementById("profileEmail").value;
 
+            console.log("Name entered:", name);
+
             const res = await fetch("/api/auth/update-profile", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                },
                 body: JSON.stringify({ name, email })
             });
 
+            console.log("Status:", res.status);
+
             if (res.ok) {
+
                 const data = await res.json();
+
+                console.log("Response:", data);
 
                 localStorage.setItem("username", data.username);
                 localStorage.setItem("email", data.email);
 
+                loadUser();
                 setProfile();
+
                 closeProfile();
             }
         }
+        function setPageTitle() {
+            document.getElementById("pageTitle").innerText =
+                "Explore Technologies";
+        }
+        function openLeaderboard() {
+
+            loadLeaderboard();
+
+            const modal = new bootstrap.Modal(
+                document.getElementById("leaderboardModal")
+            );
+
+            modal.show();
+        }
+
 
         function colorFor(name) {
             const colors = [
@@ -271,9 +540,20 @@
 
         async function loadTechnologies() {
 
-            const res = await fetch("/api/play/technologies-with-count", { credentials: "include" });
-            const techs = await res.json();
+            //const res = await fetch("/api/play/technologies-with-count", { credentials: "include" });
+            const res = await fetch("/api/play/technologies-with-count", {
+                headers: {
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                }
+            });
+            console.log("Technology Status:", res.status);
+            //const techs = await res.json();
+            if (!res.ok) {
+                console.log("Tech API Failed");
+                return;
+            }
 
+            const techs = await res.json();
             const cards = document.getElementById("cards");
             cards.innerHTML = "";
 
@@ -281,9 +561,16 @@
 
                 let t = techs[i];
 
+                if (t.questionCount === 0) continue;
+
                 let historyHtml = "<p>No attempts</p>";
 
-                const hRes = await fetch(`/api/play/history/${t.id}`, { credentials: "include" });
+                //const hRes = await fetch(`/api/play/history/${t.id}`, { credentials: "include" });
+                const hRes = await fetch(`/api/play/history/${t.id}`, {
+                    headers: {
+                        "Authorization": "Bearer " + localStorage.getItem("token")
+                    }
+                });
                 if (hRes.ok) {
                     const h = await hRes.json();
                     if (h.length > 0) {
@@ -294,27 +581,42 @@
                 }
 
                 cards.innerHTML += `
-            <div class="col-md-3">
-                <div class="tech-card"
-                     style="background:${colorFor(t.name)}"
-                     onclick="selectTechnology(${t.id})">
+                                <div class="col-md-3">
+                                    <div class="tech-card"
+                                         style="background:${colorFor(t.name)}"
 
-                    <h5>${t.name}</h5>
-                    <p>${t.questionCount} Questions</p>
+                                         onclick="selectTechnology(${t.id}, '${t.name}')">
 
-                    <div class="history-overlay">
-                        <strong>Previous Attempts</strong>
-                        <hr>${historyHtml}
-                    </div>
 
-                </div>
-            </div>`;
+                                        <h5>${t.name}</h5>
+                                        <p>${t.questionCount} Questions</p>
+
+                                        <div class="history-overlay">
+                                            <strong>Previous Attempts</strong>
+                                            <hr>${historyHtml}
+                                        </div>
+
+                                    </div>
+                                </div>`;
             }
         }
 
         async function loadLeaderboard() {
 
-            const res = await fetch("/api/play/leaderboard-all", { credentials: "include" });
+            //const res = await fetch("/api/play/leaderboard-all", { credentials: "include" });
+            const res = await fetch("/api/play/leaderboard-all", {
+                headers: {
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                }
+            });
+            //const data = await res.json();
+            console.log("Leaderboard Status:", res.status);
+
+            if (!res.ok) {
+                console.log("Leaderboard API Failed");
+                return;
+            }
+
             const data = await res.json();
 
             const currentUser = localStorage.getItem("username");
@@ -325,7 +627,22 @@
             data.forEach(g => {
 
                 let rankText = "";
-                let html = `<div class="leaderboard-box"><h5>${g.technology}</h5>`;
+                //let html = `<div class="leaderboard-box"><h5>${g.technology}</h5>`;
+                let html = `
+                        <div class="lb-card">
+
+                            <div class="lb-tech-title">
+                                🏆 ${g.technology}
+                            </div>
+
+                            <div class="lb-table">
+
+                                <div class="lb-header">
+                                    <div>Rank</div>
+                                    <div>Name</div>
+                                    <div>Score</div>
+                                </div>
+                        `;
 
                 g.users.forEach((u, i) => {
 
@@ -334,55 +651,102 @@
                     }
 
                     let medal = `#${i + 1}`;
-                    if (i === 0) medal = `<i class="bi bi-crown-fill medal medal-1"></i>`;
-                    else if (i === 1) medal = `<i class="bi bi-trophy-fill medal medal-2"></i>`;
-                    else if (i === 2) medal = `<i class="bi bi-trophy-fill medal medal-3"></i>`;
+                    if (i === 0) medal = `<i class="bi bi-crown-fill"></i>`;
+                    else if (i === 1) medal = `<i class="bi bi-trophy-fill"></i>`;
+                    else if (i === 2) medal = `<i class="bi bi-trophy-fill"></i>`;
 
                     let percent = (u.total > 0) ? (u.score / u.total * 100) : 0;
 
+                    //html += `
+                    //        <div class="lb-row">
+
+                    //            <div class="rank-col">${medal}</div>
+
+                    //            <div class="user-col">
+                    //                <div class="avatar-sm">${u.username.charAt(0)}</div>
+                    //                ${u.username}
+                    //            </div>
+
+                    //            <div style="flex:1">
+                    //                <div style="height:8px;background:#ddd;border-radius:4px;">
+                    //                    <div style="height:8px;background:#28a745;width:${percent}%;border-radius:4px;"></div>
+                    //                </div>
+                    //            </div>
+
+                    //            <div class="score-col">${u.score}/${u.total}</div>
+
+                    //        </div>`;
+                    let rankIcon = `${i + 1}`;
+
+                    if (i === 0)
+                        rankIcon = `<span class="rank-gold">🥇</span>`;
+
+                    else if (i === 1)
+                        rankIcon = `<span class="rank-silver">🥈</span>`;
+
+                    else if (i === 2)
+                        rankIcon = `<span class="rank-bronze">🥉</span>`;
+
                     html += `
-                <div class="lb-row">
+                            <div class="lb-user-row">
 
-                    <div class="rank-col">${medal}</div>
+                                <div class="lb-rank">
+                                    ${rankIcon}
+                                </div>
 
-                    <div class="user-col">
-                        <div class="avatar-sm">${u.username.charAt(0)}</div>
-                        ${u.username}
-                    </div>
+                                <div class="lb-user">
 
-                    <div style="flex:1">
-                        <div style="height:8px;background:#ddd;border-radius:4px;">
-                            <div style="height:8px;background:#28a745;width:${percent}%;border-radius:4px;"></div>
-                        </div>
-                    </div>
+                                    <div class="lb-avatar">
+                                        ${u.username.charAt(0)}
+                                    </div>
 
-                    <div class="score-col">${u.score}/${u.total}</div>
+                                    <div>
+                                        ${u.username}
+                                    </div>
 
-                </div>`;
+                                </div>
+
+                                <div class="lb-score">
+                                    ${u.score}/${u.total}
+                                </div>
+
+                            </div>
+                            `;
                 });
 
                 html = `<div class="rank-text">${rankText}</div>` + html;
-                html += `</div>`;
+                //html += `</div>`;
+                html += `
+                            </div>
+                        </div>
+                        `;
 
                 container.innerHTML += html;
             });
         }
 
-        function selectTechnology(id) {
+        //function selectTechnology(id) {
+        //    localStorage.setItem("techId", id);
+        //    location.href = "levels.html";
+        //}
+        function selectTechnology(id, name) {
             localStorage.setItem("techId", id);
+            localStorage.setItem("techName", name); // ✅ important
             location.href = "levels.html";
         }
 
-        function logout() {
-            localStorage.clear();
-            location.href = "index.html";
-        }
 
         setProfile();
         loadTechnologies();
-        loadLeaderboard();
+        //loadLeaderboard();
 
     </script>
 
 </body>
 </html>
+
+
+
+
+
+

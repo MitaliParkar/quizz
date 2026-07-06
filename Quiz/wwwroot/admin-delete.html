@@ -1,7 +1,316 @@
 ﻿
-
-
 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Delete</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f7fc;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 230px;
+            height: 100vh;
+            background: #1e293b;
+            padding: 20px;
+            color: white;
+        }
+
+            .sidebar h4 {
+                margin-bottom: 30px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            }
+
+            .sidebar a {
+                display: block;
+                padding: 10px;
+                color: #cbd5f5;
+                border-radius: 8px;
+                margin: 6px 0;
+                text-decoration: none;
+            }
+
+                .sidebar a.active,
+                .sidebar a:hover {
+                    background: #3b82f6;
+                    color: white;
+                }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .card-box {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .question-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body onload="loadTechnologies()">
+
+    <div class="sidebar">
+        <h4>Admin Panel</h4>
+
+        <a href="admin-dashboard.html">
+            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+        </a>
+
+        <a href="admin-user.html">
+            <i class="bi bi-people me-2"></i>Users
+        </a>
+
+        <a href="admin-create.html">
+            <i class="bi bi-plus-circle me-2"></i>Create
+        </a>
+
+        <a href="admin-update.html">
+            <i class="bi bi-pencil-square me-2"></i>Update
+        </a>
+
+        <a href="admin-delete.html">
+            <i class="bi bi-trash me-2"></i>Delete
+        </a>
+
+        <a href="admin-login.html" style="color:red;">
+            <i class="bi bi-box-arrow-right me-2"></i>Logout
+        </a>
+    </div>
+
+    <div class="main-content">
+
+        <h2 class="mb-4">Delete</h2>
+
+        <div class="card-box">
+            <h5>Select Technology</h5>
+
+            <select id="ddlTechnology"
+                    class="form-select mb-3"
+                    onchange="loadQuestions()">
+                <option value="">-- Select Technology --</option>
+            </select>
+
+            <button class="btn btn-danger w-100"
+                    onclick="deleteTechnology()">
+                🗑 Delete Entire Technology
+            </button>
+
+            <small class="text-danger">
+                This deletes full technology & all questions
+            </small>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+    </div>
+
+    <!--<script>
+
+        window.addEventListener("DOMContentLoaded", function () {
+
+            const currentPage = window.location.pathname.split("/").pop();
+
+            document.querySelectorAll(".sidebar a").forEach(link => {
+
+                const href = link.getAttribute("href");
+
+                if (href && currentPage === href) {
+                    link.classList.add("active");
+                }
+
+            });
+
+        });
+
+
+        async function loadTechnologies() {
+            const res = await fetch("/api/admin/technologies", { credentials: "include" });
+            const data = await res.json();
+
+            ddlTechnology.innerHTML = '<option value="">-- Select Technology --</option>';
+
+            data.forEach(t => {
+                ddlTechnology.innerHTML += `<option value="${t.id}">${t.name}</option>`;
+            });
+        }
+
+        async function loadQuestions() {
+            const res = await fetch(`/api/admin/questions/by-technology/${ddlTechnology.value}`, { credentials: "include" });
+            const data = await res.json();
+
+            questionsContainer.innerHTML = "";
+
+            data.forEach(q => {
+                questionsContainer.innerHTML += `
+                    <div class="card-box question-card">
+                        <p>${q.questionText}</p>
+
+                        <button onclick="deleteQuestion(${q.id})"
+                            class="btn btn-danger">
+                            Delete Question
+                        </button>
+                    </div>`;
+            });
+        }
+
+        async function deleteQuestion(id) {
+            if (!confirm("Delete this?")) return;
+
+            await fetch(`/api/admin/question/${id}`, {
+                method: "DELETE",
+                credentials: "include"
+            });
+
+            loadQuestions();
+        }
+
+        async function deleteTechnology() {
+            if (!confirm("Delete ALL?")) return;
+
+            await fetch(`/api/admin/technology/${ddlTechnology.value}`, {
+                method: "DELETE",
+                credentials: "include"
+            });
+
+            loadTechnologies();
+            questionsContainer.innerHTML = "";
+        }
+
+    </script>-->
+
+    <script>
+        // ✅ Protect page
+        if (!localStorage.getItem("token")) {
+            window.location.href = "admin-login.html";
+        }
+
+        // ✅ JWT helper
+        function authFetch(url, options = {}) {
+            return fetch(url, {
+                ...options,
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                }
+            });
+        }
+
+        // ✅ Sidebar highlight
+        window.addEventListener("DOMContentLoaded", function () {
+
+            const currentPage = window.location.pathname.split("/").pop();
+
+            document.querySelectorAll(".sidebar a").forEach(link => {
+                const href = link.getAttribute("href");
+
+                if (href && currentPage === href) {
+                    link.classList.add("active");
+                }
+            });
+
+        });
+
+        // ✅ Load technologies
+        async function loadTechnologies() {
+
+            const res = await authFetch("/api/admin/technologies");
+            const data = await res.json();
+
+            ddlTechnology.innerHTML = `<option value="">-- Select Technology --</option>`;
+
+            data.forEach(t => {
+                ddlTechnology.innerHTML += `<option value="${t.id}">${t.name}</option>`;
+            });
+        }
+
+        // ✅ Load questions
+        async function loadQuestions() {
+
+            if (!ddlTechnology.value) return;
+
+            const res = await authFetch(`/api/admin/questions/by-technology/${ddlTechnology.value}`);
+            const data = await res.json();
+
+            questionsContainer.innerHTML = "";
+
+            data.forEach(q => {
+                questionsContainer.innerHTML += `
+            <div class="card-box question-card">
+                <p>${q.questionText}</p>
+
+                <button onclick="deleteQuestion(${q.id})"
+                    class="btn btn-danger">
+                    Delete Question
+                </button>
+            </div>`;
+            });
+        }
+
+        // ✅ Delete single question
+        async function deleteQuestion(id) {
+
+            if (!confirm("Delete this question?")) return;
+
+            const res = await authFetch(`/api/admin/question/${id}`, {
+                method: "DELETE"
+            });
+
+            if (res.ok) {
+                loadQuestions();
+            } else {
+                alert("❌ Failed to delete");
+            }
+        }
+
+        // ✅ Delete full technology
+        async function deleteTechnology() {
+
+            if (!ddlTechnology.value) {
+                alert("Select technology first");
+                return;
+            }
+
+            if (!confirm("Delete this entire technology and all questions?")) return;
+
+            const res = await authFetch(`/api/admin/technology/${ddlTechnology.value}`, {
+                method: "DELETE"
+            });
+
+            if (res.ok) {
+                loadTechnologies();
+                questionsContainer.innerHTML = "";
+            } else {
+                alert("❌ Failed to delete");
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
+<!--<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -188,4 +497,4 @@
     </script>
 
 </body>
-</html>
+</html>-->

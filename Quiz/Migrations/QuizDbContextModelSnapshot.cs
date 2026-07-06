@@ -284,6 +284,9 @@ namespace Quiz.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime?>("EndDateTime")
+                        .HasColumnType("datetime2");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -291,6 +294,9 @@ namespace Quiz.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("StartDateTime")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
@@ -312,6 +318,9 @@ namespace Quiz.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("TechnologyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TimeTakenSeconds")
                         .HasColumnType("int");
 
                     b.Property<int>("Total")

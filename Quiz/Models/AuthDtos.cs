@@ -31,6 +31,7 @@ namespace Quiz.Models
         public int TechnologyId { get; set; }
         public int Score { get; set; }
         public int Total { get; set; }
+        public int TimeTakenSeconds { get; set; }
     }
 
     public class CreateTechnologyDto
